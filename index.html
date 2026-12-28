@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AddisPrime Estates | Find Your Perfect Property in Ethiopia</title>
+  <meta name="description" content="AddisPrime Estates is a luxury real estate agency for Ethiopia. Explore curated apartments, villas, houses, offices, and commercial properties in Addis Ababa (Demo Content)." />
+  <meta name="keywords" content="AddisPrime Estates, Ethiopia real estate, Addis Ababa properties, Bole apartments, CMC villas, Kazanchis offices, buy rent ETB" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="AddisPrime Estates | Luxury Real Estate in Ethiopia" />
+  <meta property="og:description" content="Curated residential and commercial properties across Addis Ababa. Sample demo listings in ETB." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#060E1A',
+              900: '#0B192C',
+              800: '#132743',
+              700: '#1E3A5F',
+            },
+            gold: {
+              300: '#E5C98B',
+              400: '#D4AF37',
+              500: '#C5A059',
+              600: '#A6823D',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            'luxury': '0 20px 50px -12px rgba(11, 25, 44, 0.16)',
+            'gold-glow': '0 0 0 1px rgba(197, 160, 89, 0.35), 0 12px 30px -8px rgba(197, 160, 89, 0.25)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --navy: #0B192C;
+      --navy-dark: #060E1A;
+      --gold: #C5A059;
+      --gold-bright: #D4AF37;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #F8F9FA;
+      color: #0B192C;
+      overflow-x: hidden;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .gold-divider {
+      width: 64px;
+      height: 2px;
+      background: linear-gradient(90deg, #C5A059, #E5C98B, #C5A059);
+    }
+
+    .property-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .property-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px -14px rgba(11, 25, 44, 0.18);
+    }
+    .property-card img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .property-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .page-view {
+      animation: fadeInPage 0.32s ease forwards;
+    }
+    @keyframes fadeInPage {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: #C5A059;
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500/25 selection:text-navy-900">
+
+  <!-- Demo Content Banner -->
+  <div id="demo-banner" class="bg-navy-950 text-slate-300 text-xs border-b border-gold-500/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center px-2 py-0.5 rounded bg-gold-500/20 text-gold-300 font-semibold tracking-wide uppercase text-[10px] border border-gold-500/40">
+          Demo Content
+        </span>
+        <span>Sample Ethiopian property listings, prices, contact details, and testimonials are for demonstration purposes.</span>
+      </div>
+      <button onclick="dismissDemoBanner()" class="text-slate-400 hover:text-gold-300 transition text-[11px] underline underline-offset-2">
+        Dismiss
+      </button>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header id="main-header" class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md border-b border-white/10 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-11 h-11 rounded-sm bg-gradient-to-br from-gold-400 to-gold-600 p-[1px] shadow-gold-glow">
+            <div class="w-full h-full bg-navy-950 flex items-center justify-center">
+              <svg class="w-6 h-6 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M3 10.5L12 3l9 7.5V21H3v-10.5z" />
+                <path d="M9 21v-6h6v6" />
+                <path d="M12 7.5v2" />
+              </svg>
+            </div>
+          </div>
+          <div>
+            <div class="font-serif-display text-xl sm:text-2xl font-bold tracking-wide text-white group-hover:text-gold-300 transition">
+              Addis<span class="text-gold-400">Prime</span>
+            </div>
+            <div class="text-[10px] uppercase tracking-[0.24em] text-gold-300/85 font-medium -mt-0.5">
+              Estates • Ethiopia
+            </div>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-200">
+          <button data-nav="home" onclick="navigateTo('home')" class="nav-link hover:text-gold-300 transition py-1">Home</button>
+          <button data-nav="properties" onclick="navigateTo('properties')" class="nav-link hover:text-gold-300 transition py-1">Properties</button>
+          <button data-nav="services" onclick="navigateTo('services')" class="nav-link hover:text-gold-300 transition py-1">Our Services</button>
+          <button data-nav="about" onclick="navigateTo('about')" class="nav-link hover:text-gold-300 transition py-1">About Us</button>
+          <button data-nav="contact" onclick="navigateTo('contact')" class="nav-link hover:text-gold-300 transition py-1">Contact Us</button>
+        </nav>
+
+        <!-- Desktop CTA -->
+        <div class="hidden lg:flex items-center gap-3">
+          <a id="header-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border border-gold-500/50 text-gold-300 hover:bg-gold-500/15 text-xs font-semibold uppercase tracking-wider transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.297-1.391c1.469.797 3.109 1.219 4.734 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-9.969-9.969-9.969zm5.828 14.125c-.25.703-1.438 1.344-1.984 1.422-.516.078-1.156.109-1.859-.109-.438-.141-.984-.328-1.703-.641-2.984-1.297-4.938-4.297-5.094-4.5-.156-.203-1.219-1.625-1.219-3.094s.766-2.188 1.047-2.484c.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.281.5-.141.172-.297.391-.422.516-.141.141-.297.297-.125.594.172.297.766 1.266 1.641 2.047 1.125 1 2.078 1.313 2.375 1.453.297.141.469.125.641-.078.172-.203.734-.859.938-1.156.203-.297.406-.25.688-.141.281.109 1.781.844 2.094 1 .313.156.516.234.594.359.078.141.078.797-.172 1.5z"/>
+            </svg>
+            WhatsApp
+          </a>
+          <button onclick="navigateTo('contact')"
+                  class="px-5 py-2.5 rounded-sm bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-bold uppercase tracking-wider transition shadow-md">
+            Book Viewing
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Navigation Menu"
+                class="lg:hidden p-2 rounded-sm text-slate-200 hover:text-gold-400 hover:bg-white/5 transition">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="lg:hidden hidden bg-navy-950 border-t border-white/10">
+      <div class="px-4 py-5 space-y-2">
+        <button data-nav="home" onclick="navigateTo('home'); closeMobileMenu();" class="block w-full text-left px-4 py-3 rounded-sm text-slate-200 hover:bg-white/5 hover:text-gold-300 font-medium">Home</button>
+        <button data-nav="properties" onclick="navigateTo('properties'); closeMobileMenu();" class="block w-full text-left px-4 py-3 rounded-sm text-slate-200 hover:bg-white/5 hover:text-gold-300 font-medium">Properties</button>
+        <button data-nav="services" onclick="navigateTo('services'); closeMobileMenu();" class="block w-full text-left px-4 py-3 rounded-sm text-slate-200 hover:bg-white/5 hover:text-gold-300 font-medium">Our Services</button>
+        <button data-nav="about" onclick="navigateTo('about'); closeMobileMenu();" class="block w-full text-left px-4 py-3 rounded-sm text-slate-200 hover:bg-white/5 hover:text-gold-300 font-medium">About Us</button>
+        <button data-nav="contact" onclick="navigateTo('contact'); closeMobileMenu();" class="block w-full text-left px-4 py-3 rounded-sm text-slate-200 hover:bg-white/5 hover:text-gold-300 font-medium">Contact Us</button>
+        <div class="pt-3 border-t border-white/10 flex flex-col gap-2.5">
+          <a id="mobile-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+             class="w-full text-center py-3 rounded-sm border border-gold-500/50 text-gold-300 text-sm font-semibold">
+            Chat on WhatsApp
+          </a>
+          <button onclick="navigateTo('contact'); closeMobileMenu();"
+                  class="w-full py-3 rounded-sm bg-gold-500 text-navy-950 text-sm font-bold uppercase tracking-wider">
+            Book Private Viewing
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="app-root" class="min-h-[70vh]">
+
+    <!-- ==================== HOME PAGE ==================== -->
+    <section id="view-home" class="page-view">
+      <!-- Hero Section -->
+      <div class="relative min-h-[620px] lg:min-h-[700px] flex items-center bg-navy-950 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80"
+             alt="Luxury residence in Addis Ababa"
+             class="absolute inset-0 w-full h-full object-cover object-center opacity-55" />
+        <div class="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-950/75 to-navy-950/35"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+          <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-sm bg-white/10 backdrop-blur-sm border border-gold-400/40 text-gold-300 text-xs font-semibold uppercase tracking-[0.2em] mb-6">
+              <span>Addis Ababa &bull; Diaspora &amp; Local Advisory</span>
+              <span class="px-1.5 py-0.5 rounded bg-gold-500/25 text-gold-200 text-[10px]">DEMO</span>
+            </div>
+            <h1 class="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.12] tracking-tight">
+              Find Your Perfect Property in Ethiopia.
+            </h1>
+            <p class="mt-5 text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed font-light">
+              Discover architectural villas in CMC, diplomatic apartments in Bole, embassy-grade residences in Old Airport, and prime commercial spaces in Kazanchis—priced transparently in Ethiopian Birr (ETB).
+            </p>
+          </div>
+
+          <!-- Search Bar -->
+          <form id="hero-search-form" onsubmit="handleHeroSearch(event)"
+                class="mt-9 bg-white/98 backdrop-blur-md rounded-sm shadow-2xl border border-gold-500/30 p-4 sm:p-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 items-end">
+              <div>
+                <label for="hero-location" class="block text-[11px] font-bold uppercase tracking-wider text-navy-800 mb-1.5">Location</label>
+                <select id="hero-location" class="w-full px-3.5 py-2.5 rounded-sm border border-slate-300 bg-white text-sm text-navy-900 focus:outline-none focus:border-gold-500">
+                  <option value="">All Locations</option>
+                  <option value="Bole">Bole</option>
+                  <option value="CMC">CMC</option>
+                  <option value="Kazanchis">Kazanchis</option>
+                  <option value="Old Airport">Old Airport</option>
+                  <option value="Sarbet">Sarbet</option>
+                  <option value="Summit">Summit</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="hero-type" class="block text-[11px] font-bold uppercase tracking-wider text-navy-800 mb-1.5">Property Type</label>
+                <select id="hero-type" class="w-full px-3.5 py-2.5 rounded-sm border border-slate-300 bg-white text-sm text-navy-900 focus:outline-none focus:border-gold-500">
+                  <option value="">All Types</option>
+                  <option value="Apartment">Apartment</option>
+                  <option value="House">House</option>
+                  <option value="Villa">Villa</option>
+                  <option value="Office">Office</option>
+                  <option value="Commercial">Commercial Property</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="hero-status" class="block text-[11px] font-bold uppercase tracking-wider text-navy-800 mb-1.5">Buy or Rent</label>
+                <select id="hero-status" class="w-full px-3.5 py-2.5 rounded-sm border border-slate-300 bg-white text-sm text-navy-900 focus:outline-none focus:border-gold-500">
+                  <option value="">Buy &amp; Rent</option>
+                  <option value="Buy">For Sale (Buy)</option>
+                  <option value="Rent">For Rent</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="hero-price" class="block text-[11px] font-bold uppercase tracking-wider text-navy-800 mb-1.5">Price Range (ETB)</label>
+                <select id="hero-price" class="w-full px-3.5 py-2.5 rounded-sm border border-slate-300 bg-white text-sm text-navy-900 focus:outline-none focus:border-gold-500">
+                  <option value="">Any Budget</option>
+                  <option value="0-500000">Up to 500,000 ETB (Rent)</option>
+                  <option value="500000-2000000">500K – 2M ETB</option>
+                  <option value="2000000-35000000">2M – 35M ETB</option>
+                  <option value="35000000-999999999">35M+ ETB (Luxury)</option>
+                </select>
+              </div>
+
+              <button type="submit"
+                      class="w-full py-2.5 px-5 rounded-sm bg-navy-900 hover:bg-navy-800 text-gold-300 font-bold text-sm uppercase tracking-wider transition flex items-center justify-center gap-2 border border-gold-500/40">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+                </svg>
+                Search
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Quick Stats Strip -->
+      <div class="bg-navy-900 text-white border-y border-gold-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+          <div>
+            <div class="font-serif-display text-2xl sm:text-3xl font-bold text-gold-400">ETB</div>
+            <div class="text-xs uppercase tracking-widest text-slate-300 mt-1">Transparent Pricing</div>
+          </div>
+          <div>
+            <div class="font-serif-display text-2xl sm:text-3xl font-bold text-gold-400">6+ Districts</div>
+            <div class="text-xs uppercase tracking-widest text-slate-300 mt-1">Prime Addis Coverage</div>
+          </div>
+          <div>
+            <div class="font-serif-display text-2xl sm:text-3xl font-bold text-gold-400">100% Vetted</div>
+            <div class="text-xs uppercase tracking-widest text-slate-300 mt-1">Title &amp; Legal Review</div>
+          </div>
+          <div>
+            <div class="font-serif-display text-2xl sm:text-3xl font-bold text-gold-400">Diaspora Ready</div>
+            <div class="text-xs uppercase tracking-widest text-slate-300 mt-1">Virtual Tours &amp; Advisory</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Properties -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold-600">Curated Selection</span>
+            <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-navy-900 mt-2">Featured Properties</h2>
+            <div class="gold-divider mt-3"></div>
+          </div>
+          <button onclick="navigateTo('properties')" class="self-start md:self-auto inline-flex items-center gap-2 text-sm font-semibold text-navy-900 hover:text-gold-600 transition">
+            View All Listings
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </button>
+        </div>
+        <div id="featured-properties-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      </section>
+
+      <!-- Recently Added Properties -->
+      <section class="bg-white border-y border-slate-200/80 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold-600">Fresh to Market</span>
+              <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-navy-900 mt-2">Recently Added Properties</h2>
+              <div class="gold-divider mt-3"></div>
+            </div>
+            <button onclick="navigateTo('properties')" class="self-start md:self-auto px-5 py-2.5 rounded-sm border border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-gold-300 text-xs font-bold uppercase tracking-wider transition">
+              Explore Portfolio
+            </button>
+          </div>
+          <div id="recent-properties-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+        </div>
+      </section>
+
+      <!-- Why Choose Us -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold-600">The AddisPrime Standard</span>
+          <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-navy-900 mt-2">Why Choose AddisPrime Estates</h2>
+          <div class="gold-divider mx-auto mt-3"></div>
+          <p class="text-slate-600 mt-4 text-sm sm:text-base">
+            Built for discerning buyers, diplomatic tenants, corporate headquarters, and Ethiopian diaspora investors.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white p-7 rounded-sm border border-slate-200/80 shadow-sm hover:border-gold-500/50 transition">
+            <div class="w-12 h-12 rounded-sm bg-navy-900 text-gold-400 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <h3 class="font-serif-display text-xl font-bold text-navy-900 mb-2">Verified Documentation</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Structured due-diligence checklists covering title deeds, municipal permits, and lease agreements.</p>
+          </div>
+
+          <div class="bg-white p-7 rounded-sm border border-slate-200/80 shadow-sm hover:border-gold-500/50 transition">
+            <div class="w-12 h-12 rounded-sm bg-navy-900 text-gold-400 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064" />
+              </svg>
+            </div>
+            <h3 class="font-serif-display text-xl font-bold text-navy-900 mb-2">Diaspora Concierge</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Live video walkthroughs, neighborhood briefs, and coordinated representation for buyers abroad.</p>
+          </div>
+
+          <div class="bg-white p-7 rounded-sm border border-slate-200/80 shadow-sm hover:border-gold-500/50 transition">
+            <div class="w-12 h-12 rounded-sm bg-navy-900 text-gold-400 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+              </svg>
+            </div>
+            <h3 class="font-serif-display text-xl font-bold text-navy-900 mb-2">Diplomatic &amp; Corporate</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Dedicated leasing support for NGOs, embassies, financial institutions, and regional headquarters.</p>
+          </div>
+
+          <div class="bg-white p-7 rounded-sm border border-slate-200/80 shadow-sm hover:border-gold-500/50 transition">
+            <div class="w-12 h-12 rounded-sm bg-navy-900 text-gold-400 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+            </div>
+            <h3 class="font-serif-display text-xl font-bold text-navy-900 mb-2">Market Intelligence</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Data-informed valuation guidance across Bole, CMC, Kazanchis, Old Airport, Sarbet, and Summit.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="bg-navy-900 text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold-400">Client Perspectives</span>
+              <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-white mt-2">Trusted Across Addis Ababa</h2>
+              <div class="gold-divider mt-3"></div>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-sm bg-white/10 text-gold-300 text-xs border border-gold-500/30">
+              Sample Demo Testimonials
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+            <div class="bg-navy-800/80 border border-white/10 p-7 rounded-sm flex flex-col justify-between">
+              <p class="text-slate-200 text-sm leading-relaxed italic">
+                &ldquo;Buying a family residence in CMC from Washington, D.C. felt seamless. Every inspection report and walkthrough was organized and transparent.&rdquo;
+              </p>
+              <div class="mt-6 pt-4 border-t border-white/10">
+                <div class="font-semibold text-white">Selamawit T. (Sample)</div>
+                <div class="text-xs text-gold-300">Diaspora Villa Buyer &bull; CMC</div>
+              </div>
+            </div>
+
+            <div class="bg-navy-800/80 border border-white/10 p-7 rounded-sm flex flex-col justify-between">
+              <p class="text-slate-200 text-sm leading-relaxed italic">
+                &ldquo;We relocated our regional office to Kazanchis in under three weeks. Backup power specs, fiber readiness, and lease terms were all clearly verified.&rdquo;
+              </p>
+              <div class="mt-6 pt-4 border-t border-white/10">
+                <div class="font-semibold text-white">Dawit M. (Sample)</div>
+                <div class="text-xs text-gold-300">Operations Director &bull; Kazanchis</div>
+              </div>
+            </div>
+
+            <div class="bg-navy-800/80 border border-white/10 p-7 rounded-sm flex flex-col justify-between">
+              <p class="text-slate-200 text-sm leading-relaxed italic">
+                &ldquo;From Bole penthouses to diplomatic compounds in Old Airport, AddisPrime consistently presents well-maintained, accurately priced properties.&rdquo;
+              </p>
+              <div class="mt-6 pt-4 border-t border-white/10">
+                <div class="font-semibold text-white">Hanna K. (Sample)</div>
+                <div class="text-xs text-gold-300">Portfolio Investor &bull; Bole</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 rounded-sm border border-gold-500/35 p-8 sm:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 shadow-luxury">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold-400">Private Advisory</span>
+            <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-white mt-2">
+              Ready to Acquire or Lease in Ethiopia?
+            </h2>
+            <p class="text-slate-300 mt-3 text-sm sm:text-base leading-relaxed">
+              Speak directly with our advisory desk via WhatsApp or schedule an in-person or virtual viewing tailored to your portfolio goals.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3.5 shrink-0">
+            <button onclick="navigateTo('properties')" class="px-6 py-3.5 rounded-sm bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-bold uppercase tracking-wider transition">
+              Browse Properties
+            </button>
+            <a id="cta-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+               class="px-6 py-3.5 rounded-sm border border-gold-400/60 text-gold-300 hover:bg-white/5 text-xs font-bold uppercase tracking-wider transition">
+              WhatsApp Advisory
+            </a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== PROPERTIES PAGE ==================== -->
+    <section id="view-properties" class="page-view hidden">
+      <div class="bg-navy-900 text-white py-14 border-b border-gold-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-wrap items-center gap-3 mb-2">
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold-400">Portfolio</span>
+            <span class="px-2 py-0.5 rounded bg-gold-500/20 text-gold-300 text-[10px] font-semibold uppercase">Demo Listings</span>
+          </div>
+          <h1 class="font-serif-display text-3xl sm:text-5xl font-bold">Properties in Ethiopia</h1>
+          <p class="text-slate-300 mt-3 max-w-2xl text-sm sm:text-base">
+            Filter by district, property category, Buy/Rent status, bedrooms, or ETB budget.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <!-- Category Pills -->
+        <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6">
+          <button data-cat="" onclick="setCategoryFilter('')" class="cat-pill px-4 py-2 rounded-sm text-xs font-bold uppercase tracking-wider whitespace-nowrap transition bg-navy-900 text-gold-300 border border-navy-900">All Properties</button>
+          <button data-cat="Apartment" onclick="setCategoryFilter('Apartment')" class="cat-pill px-4 py-2 rounded-sm text-xs font-bold uppercase tracking-wider whitespace-nowrap transition bg-white text-navy-900 border border-slate-300 hover:border-gold-500">Apartments</button>
+          <button data-cat="House" onclick="setCategoryFilter('House')" class="cat-pill px-4 py-2 rounded-sm text-xs font-bold uppercase tracking-wider whitespace-nowrap transition bg-white text-navy-900 border border-slate-300 hover:border-gold-500">Houses</button>
+          <button data-cat="Villa" onclick="setCategoryFilter('Villa')" class="cat-pill px-4 py-2 rounded-sm text-xs font-bold uppercase tracking-wider whitespace-nowrap transition bg-white text-navy-900 border border-slate-300 hover:border-gold-500">Villas</button>
+          <button data-cat="Office" onclick="setCategoryFilter('Office')" class="cat-pill px-4 py-2 rounded-sm text-xs font-bold uppercase tracking-wider whitespace-nowrap transition bg-white text-navy-900 border border-slate-300 hover:border-gold-500">Offices</button>
+          <button data-cat="Commercial" onclick="setCategoryFilter('Commercial')" class="cat-pill px-4 py-2 rounded-sm text-xs font-bold uppercase tracking-wider whitespace-nowrap transition bg-white text-navy-900 border border-slate-300 hover:border-gold-500">Commercial Properties</button>
+        </div>
+
+        <!-- Filter & Sort Bar -->
+        <div class="bg-white p-5 rounded-sm border border-slate-200 shadow-sm mb-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5">
+            <div class="lg:col-span-2">
+              <label for="filter-search" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Keyword Search</label>
+              <input id="filter-search" type="text" oninput="applyPropertyFilters()" placeholder="Search title, area, amenities..."
+                     class="w-full px-3.5 py-2 rounded-sm border border-slate-300 text-sm focus:outline-none focus:border-gold-500" />
+            </div>
+
+            <div>
+              <label for="filter-location" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Location</label>
+              <select id="filter-location" onchange="applyPropertyFilters()" class="w-full px-3 py-2 rounded-sm border border-slate-300 text-sm bg-white focus:outline-none focus:border-gold-500">
+                <option value="">All Locations</option>
+                <option value="Bole">Bole</option>
+                <option value="CMC">CMC</option>
+                <option value="Kazanchis">Kazanchis</option>
+                <option value="Old Airport">Old Airport</option>
+                <option value="Sarbet">Sarbet</option>
+                <option value="Summit">Summit</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="filter-status" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Status</label>
+              <select id="filter-status" onchange="applyPropertyFilters()" class="w-full px-3 py-2 rounded-sm border border-slate-300 text-sm bg-white focus:outline-none focus:border-gold-500">
+                <option value="">Buy &amp; Rent</option>
+                <option value="Buy">For Sale (Buy)</option>
+                <option value="Rent">For Rent</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="filter-beds" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Min Bedrooms</label>
+              <select id="filter-beds" onchange="applyPropertyFilters()" class="w-full px-3 py-2 rounded-sm border border-slate-300 text-sm bg-white focus:outline-none focus:border-gold-500">
+                <option value="0">Any</option>
+                <option value="2">2+ Beds</option>
+                <option value="3">3+ Beds</option>
+                <option value="4">4+ Beds</option>
+                <option value="5">5+ Beds</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="filter-sort" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Sort By</label>
+              <select id="filter-sort" onchange="applyPropertyFilters()" class="w-full px-3 py-2 rounded-sm border border-slate-300 text-sm bg-white focus:outline-none focus:border-gold-500">
+                <option value="featured">Featured First</option>
+                <option value="newest">Newest First</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="size-desc">Size: Largest First</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-sm">
+            <div id="results-count" class="text-slate-600 font-medium">Showing 0 properties</div>
+            <button onclick="resetPropertyFilters()" class="text-xs font-bold uppercase tracking-wider text-gold-600 hover:text-navy-900 transition">
+              Reset All Filters
+            </button>
+          </div>
+        </div>
+
+        <!-- Listings Grid -->
+        <div id="all-properties-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+        <!-- Empty State -->
+        <div id="empty-properties-state" class="hidden bg-white border border-slate-200 rounded-sm p-12 text-center">
+          <h3 class="font-serif-display text-2xl font-bold text-navy-900">No Matching Properties</h3>
+          <p class="text-slate-600 mt-2 text-sm">Try broadening your location, budget, or category filters.</p>
+          <button onclick="resetPropertyFilters()" class="mt-5 px-5 py-2.5 rounded-sm bg-navy-900 text-gold-300 text-xs font-bold uppercase tracking-wider">
+            Clear Filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROPERTY DETAILS PAGE ==================== -->
+    <section id="view-details" class="page-view hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <!-- Breadcrumb -->
+        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 mb-6">
+          <button onclick="navigateTo('home')" class="hover:text-navy-900">Home</button>
+          <span>/</span>
+          <button onclick="navigateTo('properties')" class="hover:text-navy-900">Properties</button>
+          <span>/</span>
+          <span id="detail-breadcrumb-title" class="text-gold-600">Property</span>
+        </div>
+
+        <div id="property-detail-content"></div>
+
+        <!-- Similar Properties -->
+        <div class="mt-16 pt-12 border-t border-slate-200">
+          <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-navy-900 mb-6">Similar Properties</h2>
+          <div id="similar-properties-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OUR SERVICES PAGE ==================== -->
+    <section id="view-services" class="page-view hidden">
+      <div class="bg-navy-900 text-white py-14 border-b border-gold-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold-400">Advisory &amp; Execution</span>
+          <h1 class="font-serif-display text-3xl sm:text-5xl font-bold mt-2">Our Services</h1>
+          <p class="text-slate-300 mt-3 max-w-2xl text-sm sm:text-base">
+            End-to-end real estate representation designed for residential buyers, diplomatic tenants, and commercial investors in Ethiopia.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <div class="bg-white p-8 rounded-sm border border-slate-200 shadow-sm">
+            <div class="text-gold-600 font-serif-display text-2xl font-bold mb-2">01</div>
+            <h3 class="font-serif-display text-xl font-bold text-navy-900 mb-3">Residential Sales &amp; Acquisition</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">Curated sourcing of villas, apartments, and compounds across Addis Ababa with negotiation and closing coordination.</p>
+            <ul class="text-xs text-slate-700 space-y-1.5">
+              <li>&bull; Off-market &amp; featured inventory access</li>
+              <li>&bull; Comparative ETB market pricing review</li>
+              <li>&bull; Title &amp; permit verification coordination</li>
+            </ul>
+          </div>
+
+          <div class="bg-white p-8 rounded-sm border border-slate-200 shadow-sm">
+            <div class="text-gold-600 font-serif-display text-2xl font-bold mb-2">02</div>
+            <h3 class="font-serif-display text-xl font-bold text-navy-900 mb-3">Diplomatic &amp; Corporate Leasing</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">Tailored leasing solutions for embassies, UN agencies, NGOs, banks, and multinational teams.</p>
+            <ul class="text-xs text-slate-700 space-y-1.5">
+              <li>&bull; Security, generator &amp; water-tank audits</li>
+              <li>&bull; Multi-year lease structuring</li>
+              <li>&bull; Relocation &amp; handover support</li>
+            </ul>
+          </div>
+
+          <div class="bg-white p-8 rounded-sm border border-slate-200 shadow-sm">
+            <div class="text-gold-600 font-serif-display text-2xl font-bold mb-2">03</div>
+            <h3 class="font-serif-display text-xl font-bold text-navy-900 mb-3">Commercial &amp; Office Advisory</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">Strategic site selection for headquarters, retail flagships, mixed-use developments, and logistics hubs.</p>
+            <ul class="text-xs text-slate-700 space-y-1.5">
+              <li>&bull; Foot-traffic &amp; corridor analysis</li>
+              <li>&bull; Fit-out &amp; parking capacity checks</li>
+              <li>&bull; Yield &amp; occupancy modeling</li>
+            </ul>
+          </div>
+
+          <div class="bg-white p-8 rounded-sm border border-slate-200 shadow-sm">
+            <div class="text-gold-600 font-serif-display text-2xl font-bold mb-2">04</div>
+            <h3 class="font-serif-display text-xl font-bold text-navy-900 mb-3">Diaspora Buyer Representation</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">Remote acquisition support for Ethiopians in North America, Europe, and the Middle East.</p>
+            <ul class="text-xs text-slate-700 space-y-1.5">
+              <li>&bull; Live HD video inspections</li>
+              <li>&bull; Independent legal &amp; escrow referrals</li>
+              <li>&bull; Post-purchase leasing management</li>
+            </ul>
+          </div>
+
+          <div class="bg-white p-8 rounded-sm border border-slate-200 shadow-sm">
+            <div class="text-gold-600 font-serif-display text-2xl font-bold mb-2">05</div>
+            <h3 class="font-serif-display text-xl font-bold text-navy-900 mb-3">Property Valuation &amp; Marketing</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">Editorial photography, architectural copywriting, and targeted placement for owners selling or leasing.</p>
+            <ul class="text-xs text-slate-700 space-y-1.5">
+              <li>&bull; Pricing strategy in ETB</li>
+              <li>&bull; Qualified buyer &amp; tenant screening</li>
+              <li>&bull; Private viewing coordination</li>
+            </ul>
+          </div>
+
+          <div class="bg-white p-8 rounded-sm border border-slate-200 shadow-sm">
+            <div class="text-gold-600 font-serif-display text-2xl font-bold mb-2">06</div>
+            <h3 class="font-serif-display text-xl font-bold text-navy-900 mb-3">Portfolio &amp; Asset Management</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">Ongoing oversight to protect asset condition, rental continuity, and preventive maintenance.</p>
+            <ul class="text-xs text-slate-700 space-y-1.5">
+              <li>&bull; Routine facility inspections</li>
+              <li>&bull; Vendor &amp; utility coordination</li>
+              <li>&bull; Quarterly owner reporting</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT US PAGE ==================== -->
+    <section id="view-about" class="page-view hidden">
+      <div class="bg-navy-900 text-white py-14 border-b border-gold-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold-400">Our Story</span>
+          <h1 class="font-serif-display text-3xl sm:text-5xl font-bold mt-2">About AddisPrime Estates</h1>
+          <p class="text-slate-300 mt-3 max-w-2xl text-sm sm:text-base">
+            Raising the standard of real estate advisory in Ethiopia through discretion, local expertise, and client-first execution.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80"
+                 alt="Modern Addis Ababa architecture"
+                 class="w-full h-[380px] object-cover rounded-sm shadow-luxury" />
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold-600">Mission &amp; Values</span>
+            <h2 class="font-serif-display text-3xl font-bold text-navy-900 mt-2">Precision in Every Transaction</h2>
+            <div class="gold-divider mt-3 mb-5"></div>
+            <p class="text-slate-600 leading-relaxed mb-4">
+              AddisPrime Estates was conceived to bridge the gap between international real estate standards and the nuances of Ethiopia&rsquo;s evolving property market. Whether advising a family purchasing a long-term home or an institution securing flagship offices, we prioritize clarity and accountability.
+            </p>
+            <p class="text-slate-600 leading-relaxed mb-6">
+              <strong class="text-navy-900">Demo Notice:</strong> This web application showcases sample listings, placeholder contact details, and illustrative testimonials for portfolio and deployment demonstration.
+            </p>
+            <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-200">
+              <div>
+                <div class="font-serif-display text-2xl font-bold text-navy-900">ETB</div>
+                <div class="text-xs text-slate-500">Local Market Focus</div>
+              </div>
+              <div>
+                <div class="font-serif-display text-2xl font-bold text-navy-900">5 Sectors</div>
+                <div class="text-xs text-slate-500">Residential &amp; Commercial</div>
+              </div>
+              <div>
+                <div class="font-serif-display text-2xl font-bold text-navy-900">24/7</div>
+                <div class="text-xs text-slate-500">WhatsApp Desk</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT US PAGE ==================== -->
+    <section id="view-contact" class="page-view hidden">
+      <div class="bg-navy-900 text-white py-14 border-b border-gold-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold-400">Get In Touch</span>
+          <h1 class="font-serif-display text-3xl sm:text-5xl font-bold mt-2">Contact AddisPrime Estates</h1>
+          <p class="text-slate-300 mt-3 max-w-2xl text-sm sm:text-base">
+            Request a viewing, ask about a specific listing, or connect with our advisory team on WhatsApp.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+          <!-- Contact Form -->
+          <div class="lg:col-span-2 bg-white p-8 rounded-sm border border-slate-200 shadow-sm">
+            <h2 class="font-serif-display text-2xl font-bold text-navy-900 mb-2">Send an Inquiry</h2>
+            <p class="text-sm text-slate-600 mb-6">All fields marked with * are required. Form submission is validated client-side in this demo build.</p>
+
+            <form id="contact-form" onsubmit="handleContactSubmit(event)" novalidate class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="contact-name" class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Full Name *</label>
+                  <input id="contact-name" type="text" required placeholder="e.g., Abebe Bikila"
+                         class="w-full px-4 py-3 rounded-sm border border-slate-300 text-sm focus:outline-none focus:border-gold-500" />
+                  <p id="err-name" class="text-xs text-red-600 mt-1 hidden">Please enter your full name.</p>
+                </div>
+                <div>
+                  <label for="contact-email" class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Email Address *</label>
+                  <input id="contact-email" type="email" required placeholder="you@example.com"
+                         class="w-full px-4 py-3 rounded-sm border border-slate-300 text-sm focus:outline-none focus:border-gold-500" />
+                  <p id="err-email" class="text-xs text-red-600 mt-1 hidden">Please enter a valid email address.</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="contact-phone" class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Phone / WhatsApp</label>
+                  <input id="contact-phone" type="tel" placeholder="+251 9XX XXX XXX"
+                         class="w-full px-4 py-3 rounded-sm border border-slate-300 text-sm focus:outline-none focus:border-gold-500" />
+                </div>
+                <div>
+                  <label for="contact-topic" class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Inquiry Type</label>
+                  <select id="contact-topic" class="w-full px-4 py-3 rounded-sm border border-slate-300 text-sm bg-white focus:outline-none focus:border-gold-500">
+                    <option value="Property Viewing">Schedule Property Viewing</option>
+                    <option value="Buying in Ethiopia">Buying a Property (ETB)</option>
+                    <option value="Renting / Diplomatic">Renting / Diplomatic Lease</option>
+                    <option value="Commercial Space">Commercial / Office Space</option>
+                    <option value="List My Property">List My Property</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="contact-message" class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Message *</label>
+                <textarea id="contact-message" rows="5" required placeholder="Share your preferred neighborhood, property type, budget, or listing reference..."
+                          class="w-full px-4 py-3 rounded-sm border border-slate-300 text-sm focus:outline-none focus:border-gold-500"></textarea>
+                <p id="err-message" class="text-xs text-red-600 mt-1 hidden">Please enter a short message (at least 10 characters).</p>
+              </div>
+
+              <div id="contact-success" class="hidden p-4 rounded-sm bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm">
+                <strong>Inquiry Recorded (Demo):</strong> Thank you. Your message passed validation locally. Connect a backend form endpoint (e.g., Formspree or Netlify Forms) for live email delivery.
+              </div>
+
+              <div class="flex flex-wrap items-center gap-4">
+                <button type="submit" class="px-7 py-3.5 rounded-sm bg-navy-900 hover:bg-navy-800 text-gold-300 text-xs font-bold uppercase tracking-wider transition border border-gold-500/40">
+                  Submit Inquiry
+                </button>
+                <a id="contact-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+                   class="px-6 py-3.5 rounded-sm bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold uppercase tracking-wider transition">
+                  Message on WhatsApp
+                </a>
+              </div>
+            </form>
+          </div>
+
+          <!-- Office Info Card -->
+          <div class="bg-navy-900 text-white p-8 rounded-sm border border-gold-500/25 h-fit space-y-6">
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded bg-gold-500/20 text-gold-300 text-[10px] font-semibold uppercase mb-2">Demo Contact Details</span>
+              <h3 class="font-serif-display text-2xl font-bold">Advisory Desk</h3>
+            </div>
+            <div class="space-y-4 text-sm text-slate-300">
+              <div>
+                <div class="text-xs uppercase tracking-wider text-gold-400 font-semibold">Office Location</div>
+                <p id="config-address" class="mt-1">Bole Atlas Corridor (Demo Address), Addis Ababa, Ethiopia</p>
+              </div>
+              <div>
+                <div class="text-xs uppercase tracking-wider text-gold-400 font-semibold">Phone</div>
+                <p id="config-phone" class="mt-1">+251 900 000 000 (Demo)</p>
+              </div>
+              <div>
+                <div class="text-xs uppercase tracking-wider text-gold-400 font-semibold">Email</div>
+                <p id="config-email" class="mt-1">advisory@addisprime-demo.et</p>
+              </div>
+              <div>
+                <div class="text-xs uppercase tracking-wider text-gold-400 font-semibold">Hours</div>
+                <p class="mt-1">Mon &ndash; Sat: 8:30 AM &ndash; 6:00 PM EAT</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-slate-300 border-t border-gold-500/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div>
+        <div class="font-serif-display text-2xl font-bold text-white">
+          Addis<span class="text-gold-400">Prime</span> Estates
+        </div>
+        <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+          Luxury residential, diplomatic, and commercial real estate advisory tailored for Ethiopia. All sample listings and contact records are marked as demo content.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-widest text-gold-400 mb-4">Navigation</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><button onclick="navigateTo('home')" class="hover:text-gold-300 transition">Home</button></li>
+          <li><button onclick="navigateTo('properties')" class="hover:text-gold-300 transition">Properties</button></li>
+          <li><button onclick="navigateTo('services')" class="hover:text-gold-300 transition">Our Services</button></li>
+          <li><button onclick="navigateTo('about')" class="hover:text-gold-300 transition">About Us</button></li>
+          <li><button onclick="navigateTo('contact')" class="hover:text-gold-300 transition">Contact Us</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-widest text-gold-400 mb-4">Categories</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><button onclick="openCategory('Apartment')" class="hover:text-gold-300 transition">Apartments</button></li>
+          <li><button onclick="openCategory('House')" class="hover:text-gold-300 transition">Houses</button></li>
+          <li><button onclick="openCategory('Villa')" class="hover:text-gold-300 transition">Villas</button></li>
+          <li><button onclick="openCategory('Office')" class="hover:text-gold-300 transition">Offices</button></li>
+          <li><button onclick="openCategory('Commercial')" class="hover:text-gold-300 transition">Commercial Properties</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-widest text-gold-400 mb-4">Direct Inquiry</h4>
+        <p class="text-xs text-slate-400 mb-3">Configure <code class="text-gold-300">CONFIG.WHATSAPP_NUMBER</code> in the script for live WhatsApp routing.</p>
+        <a id="footer-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-bold uppercase tracking-wider transition">
+          Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 py-5 text-center text-xs text-slate-500">
+      &copy; <span id="footer-year">2026</span> AddisPrime Estates &bull; Demo Real Estate Web Application
+    </div>
+  </footer>
+
+  <!-- Back-to-Top Button -->
+  <button id="back-to-top" onclick="scrollToTop()" aria-label="Back to top"
+          class="fixed bottom-6 right-6 z-40 hidden w-11 h-11 rounded-sm bg-navy-900 text-gold-400 border border-gold-500/50 shadow-xl hover:bg-gold-500 hover:text-navy-950 transition items-center justify-center">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Centralized Configuration (Update before production launch)
+    const CONFIG = {
+      COMPANY_NAME: 'AddisPrime Estates',
+      WHATSAPP_NUMBER: '251900000000', // Replace with verified business WhatsApp number (digits only, country code)
+      DEMO_PHONE: '+251 900 000 000 (Demo)',
+      DEMO_EMAIL: 'advisory@addisprime-demo.et',
+      DEMO_ADDRESS: 'Bole Atlas Corridor (Demo Address), Addis Ababa, Ethiopia'
+    };
+
+    // Sample Ethiopian Property Listings (Clearly marked as demo content)
+    const PROPERTIES = [
+      {
+        id: 'ap-101',
+        title: 'Bole Sky Penthouse Residence',
+        type: 'Apartment',
+        status: 'Buy',
+        location: 'Bole',
+        priceETB: 38500000,
+        priceLabel: '38,500,000 ETB',
+        bedrooms: 4,
+        bathrooms: 4,
+        sizeSqm: 310,
+        featured: true,
+        recent: true,
+        agentName: 'Meron A. (Demo Agent)',
+        description: 'Panoramic city views near Bole Medhanialem with private elevator access, floor-to-ceiling glazing, and full backup systems.',
+        features: ['Private Elevator', 'Backup Generator', '24/7 Security', 'Underground Parking', 'Gym Access', 'Fiber Internet'],
+        images: [
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80',
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=80',
+          'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1400&q=80'
+        ]
+      },
+      {
+        id: 'ap-102',
+        title: 'CMC Diplomatic Garden Villa',
+        type: 'Villa',
+        status: 'Buy',
+        location: 'CMC',
+        priceETB: 64000000,
+        priceLabel: '64,000,000 ETB',
+        bedrooms: 6,
+        bathrooms: 6,
+        sizeSqm: 620,
+        featured: true,
+        recent: false,
+        agentName: 'Samuel G. (Demo Agent)',
+        description: 'Detached luxury villa in a quiet CMC enclave featuring landscaped gardens, staff quarters, and double-height living spaces.',
+        features: ['Landscaped Garden', 'Service Quarters', 'Dual Water Tanks', 'Solar Water Heating', 'Gated Compound', '4-Car Port'],
+        images: [
+          'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=80',
+          'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1400&q=80',
+          'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1400&q=80'
+        ]
+      },
+      {
+        id: 'ap-103',
+        title: 'Kazanchis Prime Executive Office',
+        type: 'Office',
+        status: 'Rent',
+        location: 'Kazanchis',
+        priceETB: 420000,
+        priceLabel: '420,000 ETB / mo',
+        bedrooms: 0,
+        bathrooms: 4,
+        sizeSqm: 440,
+        featured: true,
+        recent: true,
+        agentName: 'Yohannes B. (Demo Agent)',
+        description: 'Turnkey corporate floorplate in Kazanchis financial district with acoustic partitions, boardroom wiring, and dedicated reception.',
+        features: ['Boardroom Ready', 'Redundant Power', 'Keycard Access', 'Dedicated Parking', 'HVAC Climate', 'Elevator Bank'],
+        images: [
+          'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=80',
+          'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1400&q=80'
+        ]
+      },
+      {
+        id: 'ap-104',
+        title: 'Old Airport Embassy Compound House',
+        type: 'House',
+        status: 'Rent',
+        location: 'Old Airport',
+        priceETB: 550000,
+        priceLabel: '550,000 ETB / mo',
+        bedrooms: 5,
+        bathrooms: 5,
+        sizeSqm: 540,
+        featured: false,
+        recent: true,
+        agentName: 'Meron A. (Demo Agent)',
+        description: 'Perimeter-secured residence ideal for diplomatic missions or senior executives, minutes from international schools.',
+        features: ['Guard House', 'Perimeter Lighting', 'Mature Trees', 'Guest Suite', 'Backup Generator', 'Storage Vault'],
+        images: [
+          'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1400&q=80',
+          'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=80'
+        ]
+      },
+      {
+        id: 'ap-105',
+        title: 'Sarbet Flagship Commercial Arcade',
+        type: 'Commercial',
+        status: 'Buy',
+        location: 'Sarbet',
+        priceETB: 92000000,
+        priceLabel: '92,000,000 ETB',
+        bedrooms: 0,
+        bathrooms: 6,
+        sizeSqm: 780,
+        featured: true,
+        recent: false,
+        agentName: 'Yohannes B. (Demo Agent)',
+        description: 'High-visibility retail and showroom asset along Sarbet corridor with strong frontage and tenant-ready mezzanine levels.',
+        features: ['Main Road Frontage', 'Loading Bay', 'Mezzanine Level', 'CCTV System', 'Commercial Title', 'Visitor Parking'],
+        images: [
+          'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=80',
+          'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=80'
+        ]
+      },
+      {
+        id: 'ap-106',
+        title: 'Summit Modern Family Apartment',
+        type: 'Apartment',
+        status: 'Rent',
+        location: 'Summit',
+        priceETB: 145000,
+        priceLabel: '145,000 ETB / mo',
+        bedrooms: 3,
+        bathrooms: 3,
+        sizeSqm: 195,
+        featured: false,
+        recent: true,
+        agentName: 'Samuel G. (Demo Agent)',
+        description: 'Bright contemporary apartment with open kitchen, balcony overlooking Summit hills, and residents lounge.',
+        features: ['Balcony Terrace', 'Modern Kitchen', '24/7 Guarded Entry', 'Water Reservoir', 'Elevator', 'Kids Play Area'],
+        images: [
+          'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1400&q=80',
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=80'
+        ]
+      }
+    ];
+
+    // App State
+    let state = {
+      currentPage: 'home',
+      selectedPropertyId: PROPERTIES[0].id,
+      galleryIndex: 0,
+      categoryFilter: ''
+    };
+
+    function buildWhatsAppUrl(message) {
+      const cleanNumber = String(CONFIG.WHATSAPP_NUMBER).replace(/[^\d]/g, '');
+      return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
+    }
+
+    function initConfigLinks() {
+      const defaultMsg = `Hello ${CONFIG.COMPANY_NAME}, I would like to inquire about properties in Ethiopia (Demo).`;
+      const waUrl = buildWhatsAppUrl(defaultMsg);
+      ['header-whatsapp-btn', 'mobile-whatsapp-btn', 'cta-whatsapp-btn', 'contact-whatsapp-btn', 'footer-whatsapp-btn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = waUrl;
+      });
+      document.getElementById('config-address').textContent = CONFIG.DEMO_ADDRESS;
+      document.getElementById('config-phone').textContent = CONFIG.DEMO_PHONE;
+      document.getElementById('config-email').textContent = CONFIG.DEMO_EMAIL;
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+    }
+
+    function dismissDemoBanner() {
+      const banner = document.getElementById('demo-banner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      const isHidden = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !isHidden);
+      openIcon.classList.toggle('hidden', isHidden);
+      closeIcon.classList.toggle('hidden', !isHidden);
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu').classList.add('hidden');
+      document.getElementById('menu-icon-open').classList.remove('hidden');
+      document.getElementById('menu-icon-close').classList.add('hidden');
+    }
+
+    function navigateTo(page) {
+      state.currentPage = page;
+      const views = ['home', 'properties', 'details', 'services', 'about', 'contact'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== page);
+      });
+
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        const isActive = btn.getAttribute('data-nav') === page || (page === 'details' && btn.getAttribute('data-nav') === 'properties');
+        btn.classList.toggle('active', isActive);
+        btn.classList.toggle('text-gold-400', isActive);
+      });
+
+      if (page === 'properties') {
+        applyPropertyFilters();
+      } else if (page === 'details') {
+        renderPropertyDetails(state.selectedPropertyId);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openCategory(category) {
+      state.categoryFilter = category;
+      navigateTo('properties');
+      syncCategoryPills();
+      applyPropertyFilters();
+    }
+
+    function setCategoryFilter(cat) {
+      state.categoryFilter = cat;
+      syncCategoryPills();
+      applyPropertyFilters();
+    }
+
+    function syncCategoryPills() {
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        const active = btn.getAttribute('data-cat') === state.categoryFilter;
+        btn.className = active
+          ? 'cat-pill px-4 py-2 rounded-sm text-xs font-bold uppercase tracking-wider whitespace-nowrap transition bg-navy-900 text-gold-300 border border-navy-900'
+          : 'cat-pill px-4 py-2 rounded-sm text-xs font-bold uppercase tracking-wider whitespace-nowrap transition bg-white text-navy-900 border border-slate-300 hover:border-gold-500';
+      });
+    }
+
+    function renderPropertyCard(p) {
+      const badgeColor = p.status === 'Buy' ? 'bg-navy-900 text-gold-300' : 'bg-gold-500 text-navy-950';
+      return `
+        <article class="property-card bg-white rounded-sm border border-slate-200/90 overflow-hidden shadow-sm flex flex-col">
+          <div class="relative h-56 overflow-hidden bg-navy-950 cursor-pointer" onclick="openPropertyDetails('${p.id}')">
+            <img src="${p.images[0]}" alt="${p.title}" loading="lazy" class="w-full h-full object-cover" />
+            <div class="absolute top-3 left-3 flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-sm text-[11px] font-bold uppercase tracking-wider ${badgeColor}">
+                For ${p.status}
+              </span>
+              <span class="px-2 py-1 rounded-sm text-[10px] font-semibold uppercase bg-navy-950/80 text-slate-200 border border-white/15">
+                Demo
+              </span>
+            </div>
+            <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-sm bg-navy-950/85 text-gold-300 text-xs font-semibold">
+              ${p.type}
+            </div>
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-gold-600">${p.location}, Addis Ababa</div>
+              <h3 onclick="openPropertyDetails('${p.id}')" class="font-serif-display text-xl font-bold text-navy-900 mt-1 cursor-pointer hover:text-gold-600 transition">
+                ${p.title}
+              </h3>
+              <div class="font-bold text-lg text-navy-900 mt-2">${p.priceLabel}</div>
+              <p class="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">${p.description}</p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-100">
+              <div class="flex items-center justify-between text-xs text-slate-600 mb-4">
+                <span>${p.bedrooms > 0 ? `${p.bedrooms} Beds` : 'Commercial'}</span>
+                <span>&bull;</span>
+                <span>${p.bathrooms} Baths</span>
+                <span>&bull;</span>
+                <span>${p.sizeSqm} m&sup2;</span>
+              </div>
+              <button onclick="openPropertyDetails('${p.id}')"
+                      class="w-full py-2.5 rounded-sm bg-navy-900 hover:bg-navy-800 text-gold-300 text-xs font-bold uppercase tracking-wider transition">
+                View Details
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHomeSections() {
+      const featured = PROPERTIES.filter(p => p.featured);
+      const recent = PROPERTIES.filter(p => p.recent);
+      document.getElementById('featured-properties-grid').innerHTML = featured.map(renderPropertyCard).join('');
+      document.getElementById('recent-properties-grid').innerHTML = recent.map(renderPropertyCard).join('');
+    }
+
+    function handleHeroSearch(e) {
+      e.preventDefault();
+      const loc = document.getElementById('hero-location').value;
+      const type = document.getElementById('hero-type').value;
+      const status = document.getElementById('hero-status').value;
+      const priceRange = document.getElementById('hero-price').value;
+
+      state.categoryFilter = type;
+      syncCategoryPills();
+      navigateTo('properties');
+
+      document.getElementById('filter-location').value = loc;
+      document.getElementById('filter-status').value = status;
+      document.getElementById('filter-search').value = '';
+      document.getElementById('filter-beds').value = '0';
+
+      let list = [...PROPERTIES];
+      if (priceRange) {
+        const [min, max] = priceRange.split('-').map(Number);
+        list = list.filter(p => p.priceETB >= min && p.priceETB <= max);
+      }
+      applyPropertyFilters(list);
+    }
+
+    function applyPropertyFilters(customBaseList = null) {
+      const q = (document.getElementById('filter-search')?.value || '').trim().toLowerCase();
+      const loc = document.getElementById('filter-location')?.value || '';
+      const status = document.getElementById('filter-status')?.value || '';
+      const minBeds = Number(document.getElementById('filter-beds')?.value || 0);
+      const sort = document.getElementById('filter-sort')?.value || 'featured';
+
+      let list = customBaseList ? [...customBaseList] : [...PROPERTIES];
+
+      if (state.categoryFilter) list = list.filter(p => p.type === state.categoryFilter);
+      if (loc) list = list.filter(p => p.location === loc);
+      if (status) list = list.filter(p => p.status === status);
+      if (minBeds > 0) list = list.filter(p => p.bedrooms >= minBeds);
+      if (q) {
+        list = list.filter(p =>
+          p.title.toLowerCase().includes(q) ||
+          p.location.toLowerCase().includes(q) ||
+          p.type.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          p.features.some(f => f.toLowerCase().includes(q))
+        );
+      }
+
+      if (sort === 'price-asc') list.sort((a, b) => a.priceETB - b.priceETB);
+      else if (sort === 'price-desc') list.sort((a, b) => b.priceETB - a.priceETB);
+      else if (sort === 'size-desc') list.sort((a, b) => b.sizeSqm - a.sizeSqm);
+      else if (sort === 'newest') list.sort((a, b) => Number(b.recent) - Number(a.recent));
+      else list.sort((a, b) => Number(b.featured) - Number(a.featured));
+
+      const grid = document.getElementById('all-properties-grid');
+      const empty = document.getElementById('empty-properties-state');
+      const count = document.getElementById('results-count');
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        grid.innerHTML = list.map(renderPropertyCard).join('');
+      }
+      count.textContent = `Showing ${list.length} ${list.length === 1 ? 'property' : 'properties'} (Demo)`;
+    }
+
+    function resetPropertyFilters() {
+      state.categoryFilter = '';
+      syncCategoryPills();
+      document.getElementById('filter-search').value = '';
+      document.getElementById('filter-location').value = '';
+      document.getElementById('filter-status').value = '';
+      document.getElementById('filter-beds').value = '0';
+      document.getElementById('filter-sort').value = 'featured';
+      applyPropertyFilters();
+    }
+
+    function openPropertyDetails(id) {
+      state.selectedPropertyId = id;
+      state.galleryIndex = 0;
+      navigateTo('details');
+    }
+
+    function setGalleryImage(index) {
+      const prop = PROPERTIES.find(p => p.id === state.selectedPropertyId);
+      if (!prop) return;
+      state.galleryIndex = (index + prop.images.length) % prop.images.length;
+      const mainImg = document.getElementById('gallery-main-img');
+      if (mainImg) mainImg.src = prop.images[state.galleryIndex];
+      document.querySelectorAll('.gallery-thumb').forEach((thumb, idx) => {
+        thumb.classList.toggle('ring-2', idx === state.galleryIndex);
+        thumb.classList.toggle('ring-gold-500', idx === state.galleryIndex);
+      });
+    }
+
+    function renderPropertyDetails(id) {
+      const prop = PROPERTIES.find(p => p.id === id) || PROPERTIES[0];
+      document.getElementById('detail-breadcrumb-title').textContent = prop.title;
+
+      const waMsg = `Hello ${CONFIG.COMPANY_NAME}, I am interested in "${prop.title}" (${prop.priceLabel}) in ${prop.location} (Demo Listing).`;
+      const waUrl = buildWhatsAppUrl(waMsg);
+
+      const thumbsHtml = prop.images.map((src, i) => `
+        <button onclick="setGalleryImage(${i})" class="gallery-thumb h-20 rounded-sm overflow-hidden border border-slate-200 ${i === 0 ? 'ring-2 ring-gold-500' : ''}">
+          <img src="${src}" alt="${prop.title} view ${i + 1}" class="w-full h-full object-cover" />
+        </button>
+      `).join('');
+
+      const featuresHtml = prop.features.map(f => `
+        <span class="px-3 py-1.5 rounded-sm bg-slate-100 text-navy-900 text-xs font-medium border border-slate-200">${f}</span>
+      `).join('');
+
+      document.getElementById('property-detail-content').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <!-- Gallery -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="relative h-[360px] sm:h-[460px] rounded-sm overflow-hidden bg-navy-950 shadow-luxury">
+              <img id="gallery-main-img" src="${prop.images[state.galleryIndex]}" alt="${prop.title}" class="w-full h-full object-cover" />
+              <button onclick="setGalleryImage(state.galleryIndex - 1)" aria-label="Previous photo"
+                      class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-sm bg-navy-950/75 text-white hover:text-gold-400 flex items-center justify-center">&lsaquo;</button>
+              <button onclick="setGalleryImage(state.galleryIndex + 1)" aria-label="Next photo"
+                      class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-sm bg-navy-950/75 text-white hover:text-gold-400 flex items-center justify-center">&rsaquo;</button>
+            </div>
+            <div class="grid grid-cols-3 sm:grid-cols-4 gap-3">${thumbsHtml}</div>
+          </div>
+
+          <!-- Specs & Actions -->
+          <div class="lg:col-span-5 bg-white p-7 rounded-sm border border-slate-200 shadow-sm h-fit space-y-6">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="px-2.5 py-1 rounded-sm bg-navy-900 text-gold-300 text-xs font-bold uppercase">For ${prop.status}</span>
+                <span class="px-2.5 py-1 rounded-sm bg-slate-100 text-navy-900 text-xs font-semibold">${prop.type}</span>
+                <span class="px-2 py-1 rounded-sm bg-gold-500/20 text-gold-700 text-[10px] font-bold uppercase">Demo Content</span>
+              </div>
+              <h1 class="font-serif-display text-2xl sm:text-3xl font-bold text-navy-900">${prop.title}</h1>
+              <p class="text-sm text-slate-600 mt-1">${prop.location}, Addis Ababa, Ethiopia</p>
+              <div class="text-2xl font-bold text-gold-600 mt-3">${prop.priceLabel}</div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 py-4 border-y border-slate-100 text-center">
+              <div>
+                <div class="text-lg font-bold text-navy-900">${prop.bedrooms || 'N/A'}</div>
+                <div class="text-[11px] uppercase tracking-wider text-slate-500">Bedrooms</div>
+              </div>
+              <div>
+                <div class="text-lg font-bold text-navy-900">${prop.bathrooms}</div>
+                <div class="text-[11px] uppercase tracking-wider text-slate-500">Bathrooms</div>
+              </div>
+              <div>
+                <div class="text-lg font-bold text-navy-900">${prop.sizeSqm} m&sup2;</div>
+                <div class="text-[11px] uppercase tracking-wider text-slate-500">Floor Area</div>
+              </div>
+            </div>
+
+            <p class="text-sm text-slate-700 leading-relaxed">${prop.description}</p>
+
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-navy-900 mb-2.5">Features &amp; Amenities</h3>
+              <div class="flex flex-wrap gap-2">${featuresHtml}</div>
+            </div>
+
+            <div class="text-xs text-slate-500">Advisor: <strong class="text-navy-900">${prop.agentName}</strong></div>
+
+            <div class="space-y-3 pt-2">
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+                 class="block w-full text-center py-3.5 rounded-sm bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold uppercase tracking-wider transition">
+                WhatsApp Inquiry
+              </a>
+              <button onclick="prefillContactForProperty('${prop.title.replace(/'/g, "\\'")}')"
+                      class="w-full py-3.5 rounded-sm bg-navy-900 hover:bg-navy-800 text-gold-300 text-xs font-bold uppercase tracking-wider transition border border-gold-500/40">
+                Contact Agent / Book Viewing
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const similar = PROPERTIES.filter(p => p.id !== prop.id && (p.type === prop.type || p.location === prop.location)).slice(0, 3);
+      const fallback = similar.length ? similar : PROPERTIES.filter(p => p.id !== prop.id).slice(0, 3);
+      document.getElementById('similar-properties-grid').innerHTML = fallback.map(renderPropertyCard).join('');
+    }
+
+    function prefillContactForProperty(title) {
+      navigateTo('contact');
+      const msg = document.getElementById('contact-message');
+      if (msg) msg.value = `Hello, I would like to schedule a viewing or receive more details about: ${title} (Demo Listing).`;
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const message = document.getElementById('contact-message').value.trim();
+
+      const errName = document.getElementById('err-name');
+      const errEmail = document.getElementById('err-email');
+      const errMessage = document.getElementById('err-message');
+      const success = document.getElementById('contact-success');
+
+      let valid = true;
+      errName.classList.toggle('hidden', Boolean(name));
+      if (!name) valid = false;
+
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      errEmail.classList.toggle('hidden', emailOk);
+      if (!emailOk) valid = false;
+
+      const msgOk = message.length >= 10;
+      errMessage.classList.toggle('hidden', msgOk);
+      if (!msgOk) valid = false;
+
+      success.classList.toggle('hidden', !valid);
+      if (valid) {
+        document.getElementById('contact-form').reset();
+      }
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('back-to-top');
+      if (!btn) return;
+      const show = window.scrollY > 420;
+      btn.classList.toggle('hidden', !show);
+      btn.classList.toggle('flex', show);
+    });
+
+    // Initialize App
+    initConfigLinks();
+    renderHomeSections();
+    applyPropertyFilters();
+    navigateTo('home');
+  </script>
+</body>
+</html>
